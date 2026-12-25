@@ -30,6 +30,13 @@ the agreement for every consumer of `T`.
   (consumer → provider). A cycle is a defect — broken by the same move: extract
   the shared agreement into its own contract-only repo that both sides pin.
 
+## Install
+
+```sh
+deno add jsr:@bounded-systems/trellis-kit   # Deno
+npx jsr add @bounded-systems/trellis-kit    # Node
+```
+
 ## API
 
 ```ts
@@ -41,6 +48,10 @@ import {
   BUILD,
   SELF, // the baseline output/input every repo has
 } from "@bounded-systems/trellis-kit";
+
+// json is the parsed content of a repo's trellis.json
+const decl = NodeDeclSchema.parse(json);
+const { outputs, inputs, mapped } = toDerivation(decl);
 ```
 
 The Zod schemas are canonical (runtime validation + static types); a repo drops
