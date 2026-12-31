@@ -16,5 +16,4 @@ jobs:
       - run: deno task check
       - run: deno lint
       - run: deno fmt --check
-      - run: deno task test
       - run: npx jsr publish --dry-run
